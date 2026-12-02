@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for(:title) || "Bella Data | Gestão de agendas para clínicas de estética" %></title>
+    <meta name="description" content="Organize as agendas da sua clínica, evite conflitos de horários e consulte a agenda pelo WhatsApp com IA.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#493788">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Bella Data">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="icon" href="/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-icon.png">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="<%= root_path %>" class="brand" aria-label="Bella Data, início">
+          <img src="/logo.png" alt="Bella Data" width="180" height="32">
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#demonstracao">IA no WhatsApp</a>
+        </nav>
+
+        <a href="#agenda-hoje" class="btn nav-cta">Ver agenda</a>
+      </div>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <a href="#inicio" class="footer-brand" aria-label="Bella Data, início">
+            <img src="/logo.png" alt="Bella Data" width="170" height="30">
+          </a>
+          <p>Gestão de agendas para clínicas de estética.</p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#demonstracao">IA no WhatsApp</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        © 2026 Bella Data. Todos os direitos reservados.
+      </div>
+    </footer>
+  </body>
+</html>

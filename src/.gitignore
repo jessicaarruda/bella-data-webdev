@@ -1,0 +1,8 @@
+/.bundle/
+/.env
+/log/*
+!/log/.keep
+/storage/*
+/tmp/*
+!/tmp/.keep
+/vendor/bundle/
