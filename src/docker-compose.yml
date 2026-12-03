@@ -10,14 +10,14 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-belladata}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-belladata} -d ${POSTGRES_DB:-belladata_development}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   web:
     build: .
-    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
+    command: bash -c "bundle install && rm -f tmp/pids/server.pid && bin/rails db:prepare && bin/rails server -b 0.0.0.0"
     volumes:
       - .:/rails
       - bundle_cache:/usr/local/bundle
